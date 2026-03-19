@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Для Анастасії ❤️</title>
+<style>
+body {
+  margin:0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 22px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity:1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+.floatingText {
+  position: absolute;
+  font-size: 28px;
+  color: #fff3f3;
+  opacity: 0;
+  animation: textFloat 6s forwards;
+}
+
+@keyframes textFloat {
+  0% { transform: translateY(100vh) scale(0.5); opacity:0; }
+  50% { opacity:1; transform: translateY(50vh) scale(1.2);}
+  100% { transform: translateY(-10vh) scale(1); opacity:0; }
+}
+
+.fade-in {
+  opacity:0;
+  transition: opacity 2s ease-in;
+}
+
+.fade-in.show {
+  opacity:1;
+}
+
+img {
+  max-width: 200px;
+  border-radius: 20px;
+  margin: 15px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1 id="welcome">Привіт, Анастасія 💌</h1>
+<button id="openBtn">Відкрити</button>
+
+<div id="main" class="hidden">
+  <div id="textContainer"></div>
+  <div id="photos"></div>
+</div>
+
+<!-- Встав сюди свою пісню -->
+<audio id="music" src="ulibnis.mp3"></audio>
+
+<script>
+// --- Надписи ---
+let messages = [
+  "Ти робиш мене щасливою 💖",
+  "Я кохаю тебе ❤️",
+  "Твої усмішки — моє сонце 🌸",
+  "Кожен день з тобою — найкращий 💕",
+  "Моя маленька, моя Анастасія 🌷",
+  "Я хочу завжди бачити тебе щасливою 😊",
+  "Ти моя радість 🌼",
+  "Твої очі як зорі ✨",
+  "Я мрію обіймати тебе завжди 💗",
+  "Ти моє серце ❤️",
+  "Кожна твоя усмішка робить мене щасливою 😍",
+  "Ти моє натхнення 🌸",
+  "Я хочу, щоб ми завжди були разом 💕",
+  "Моя кохана, ти особлива 💖"
+];
+
+// --- Фото (можна додати стільки, скільки хочеш) ---
+let photos = [
+  "IMG_1.jpg",
+  "IMG_2.jpg",
+  "IMG_3.jpg",
+  "IMG_4.jpg",
+  "IMG_5.jpg"
+];
+
+let btn = document.getElementById("openBtn");
+btn.onclick = function() {
+  btn.style.display="none";
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("main").classList.remove("hidden");
+
+  // --- Музика ---
+  document.getElementById("music").play();
+
+  // --- Літаючі сердечка ---
+  setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.style.fontSize = (20 + Math.random()*25) + "px";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.color = ["#ff4d6d","#ff85a2","#fff3f3","#ffb3c6"][Math.floor(Math.random()*4)];
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },150);
+
+  // --- Плаваючі надписи з анімацією ---
+  let textContainer = document.getElementById("textContainer");
+  messages.forEach((msg, idx)=>{
+    setTimeout(()=>{
+      let t = document.createElement("div");
+      t.className="floatingText";
+      t.innerText = msg;
+      t.style.left = Math.random()*70 + "vw";
+      textContainer.appendChild(t);
+      setTimeout(()=>t.remove(),6000); 
+    }, idx*1500);
+  });
+
+  // --- Фото з плавним з'явленням ---
+  let photosContainer = document.getElementById("photos");
+  photos.forEach((src, idx)=>{
+    let img = document.createElement("img");
+    img.src = src;
+    img.className="fade-in";
+    photosContainer.appendChild(img);
+    setTimeout(()=>img.classList.add("show"), idx*1000);
+  });
+};
+</script>
+
+</body>
+</html>
